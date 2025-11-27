@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Security Strategy - Uzbekistan 2030</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      background: #0a0e27;
+      color: white;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.8), 0 0 60px rgba(59, 130, 246, 0.6); }
+    }
+    
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    @keyframes rotateGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .gradient-text {
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: rotateGradient 3s ease infinite;
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+    
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-5px);
+    }
+    
+    .code-block {
+      background: #1e1e1e;
+      border-radius: 12px;
+      padding: 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: auto;
+      border: 1px solid #333;
+    }
+    
+    .neon-border {
+      position: relative;
+      border: 2px solid transparent;
+      background: linear-gradient(#0a0e27, #0a0e27) padding-box,
+                  linear-gradient(90deg, #667eea, #764ba2, #f093fb) border-box;
+      border-radius: 16px;
+    }
+    
+    .tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .cybersecurity-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+    
+    .matrix-rain {
+      position: absolute;
+      color: #0f0;
+      font-family: monospace;
+      font-size: 14px;
+      opacity: 0.1;
+      animation: matrixFall 10s linear infinite;
+    }
+    
+    @keyframes matrixFall {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100vh); }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+    
+    // Реальные примеры и данные по IT-сектору Узбекистана
+    const uzbekistanITData = {
+      companies: {
+        successful: ["EPAM Uzbekistan", "Andersen Uzbekistan", "Exadel", "Uzinfocom", "Click", "Payme", "Uzum"],
+        startups: ["Workly", "MyTaxi", "Hamkor Bank", "TBC Bank Uzbekistan"],
+        government: ["E-imzo", "My.Gov.uz", "ID.Gov.uz", "Soliq.uz"]
+      },
+      incidents: [
+        {
+          year: 2023,
+          case: "Взлом базы данных одного из банков",
+          details: "Злоумышленники получили доступ к данным 50,000+ клиентов через уязвимость SQL injection",
+          impact: "Критический",
+          type: "Data Breach"
+        },
+        {
+          year: 2024,
+          case: "DDoS-атака на государственный портал",
+          details: "Портал госуслуг был недоступен в течение 6 часов из-за распределенной атаки",
+          impact: "Высокий",
+          type: "DDoS"
+        },
+        {
+          year: 2023,
+          case: "Утечка данных e-commerce платформы",
+          details: "Персональные данные пользователей были выставлены на продажу в даркнете",
+          impact: "Критический",
+          type: "Data Leak"
+        }
+      ],
+      techStack: {
+        frontend: ["React", "Vue.js", "Next.js", "TypeScript"],
+        backend: ["Node.js", "Python/Django", "Java Spring", "Go"],
+        mobile: ["React Native", "Flutter", "Swift", "Kotlin"],
+        devops: ["Docker", "Kubernetes", "AWS", "CI/CD"]
+      },
+      education: [
+        "TATU (Ташкентский университет информационных технологий)",
+        "Inha University in Tashkent",
+        "Westminster International University",
+        "IT Park Uzbekistan Training Center",
+        "Najot Ta'lim",
+        "PDP Academy"
+      ]
+    };
+    
+    // Интерактивный программист-талисман
+    function CodingCharacter({ mousePosition }) {
+      const [position, setPosition] = useState({ x: 0, y: 0 });
+      const characterRef = useRef(null);
+      
+      useEffect(() => {
+        if (characterRef.current && mousePosition) {
+          const rect = characterRef.current.getBoundingClientRect();
+          const charX = rect.left + rect.width / 2;
+          const charY = rect.top + rect.height / 2;
+          
+          const deltaX = mousePosition.x - charX;
+          const deltaY = mousePosition.y - charY;
+          
+          // Ограничиваем движение глаз
+          const maxMove = 8;
+          const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+          const scale = Math.min(maxMove / distance, 1);
+          
+          setPosition({
+            x: deltaX * scale,
+            y: deltaY * scale
+          });
+        }
+      }, [mousePosition]);
+      
+      return (
+        <div ref={characterRef} style={{
+          position: 'relative',
+          width: '300px',
+          height: '300px',
+          margin: '0 auto'
+        }}>
+          {/* Голова */}
+          <div style={{
+            position: 'absolute',
+            top: '50px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: '120px',
+            height: '140px',
+            background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)',
+            borderRadius: '60px 60px 50px 50px',
+            boxShadow: '0 10px 30px rgba(251, 191, 36, 0.3)'
+          }}>
+            {/* Очки */}
+            <div style={{
+              position: 'absolute',
+              top: '50px',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: '100px',
+              height: '40px',
+              display: 'flex',
+              gap: '10px',
+              justifyContent: 'center'
+            }}>
+              {/* Левое стекло */}
+              <div style={{
+                width: '35px',
+                height: '35px',
+                background: 'rgba(59, 130, 246, 0.3)',
+                border: '3px solid #1e293b',
+                borderRadius: '50%',
+                position: 'relative',
+                overflow: 'hidden'
+              }}>
+                <div style={{
+                  position: 'absolute',
+                  width: '12px',
+                  height: '12px',
+                  background: '#1e293b',
+                  borderRadius: '50%',
+                  top: '50%',
+                  left: '50%',
+                  transform: `translate(calc(-50% + ${position.x}px), calc(-50% + ${position.y}px))`,
+                  transition: 'transform 0.1s ease-out'
+                }}>
+                  <div style={{
+                    position: 'absolute',
+                    width: '4px',
+                    height: '4px',
+                    background: 'white',
+                    borderRadius: '50%',
+                    top: '2px',
+                    left: '2px'
+                  }} />
+                </div>
+              </div>
+              
+              {/* Правое стекло */}
+              <div style={{
+                width: '35px',
+                height: '35px',
+                background: 'rgba(59, 130, 246, 0.3)',
+                border: '3px solid #1e293b',
+                borderRadius: '50%',
+                position: 'relative',
+                overflow: 'hidden'
+              }}>
+                <div style={{
+                  position: 'absolute',
+                  width: '12px',
+                  height: '12px',
+                  background: '#1e293b',
+                  borderRadius: '50%',
+                  top: '50%',
+                  left: '50%',
+                  transform: `translate(calc(-50% + ${position.x}px), calc(-50% + ${position.y}px))`,
+                  transition: 'transform 0.1s ease-out'
+                }}>
+                  <div style={{
+                    position: 'absolute',
+                    width: '4px',
+                    height: '4px',
+                    background: 'white',
+                    borderRadius: '50%',
+                    top: '2px',
+                    left: '2px'
+                  }} />
+                </div>
+              </div>
+            </div>
+            
+            {/* Улыбка */}
+            <div style={{
+              position: 'absolute',
+              bottom: '25px',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: '40px',
+              height: '15px',
+              borderBottom: '3px solid #1e293b',
+              borderRadius: '0 0 40px 40px'
+            }} />
+          </div>
+          
+          {/* Тело */}
+          <div style={{
+            position: 'absolute',
+            top: '180px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: '100px',
+            height: '80px',
+            background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+            borderRadius: '20px',
+            boxShadow: '0 10px 30px rgba(59, 130, 246, 0.3)'
+          }} />
+          
+          {/* Руки с клавиатурой */}
+          <div style={{
+            position: 'absolute',
+            bottom: '20px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: '140px',
+            height: '30px',
+            background: '#1e293b',
+            borderRadius: '8px',
+            display: 'flex',
+            gap: '4px',
+            padding: '6px',
+            boxShadow: '0 4px 10px rgba(0, 0, 0, 0.3)'
+          }}>
+            {[...Array(8)].map((_, i) => (
+              <div key={i} style={{
+                flex: 1,
+                background: 'linear-gradient(135deg, #4b5563 0%, #374151 100%)',
+                borderRadius: '3px',
+                animation: i % 2 === 0 ? 'pulse 1s infinite' : 'pulse 1s 0.5s infinite'
+              }} />
+            ))}
+          </div>
+        </div>
+      );
+    }
+    
+    // Матричный дождь для фона
+    function MatrixRain() {
+      return (
+        <div className="cybersecurity-bg">
+          {[...Array(20)].map((_, i) => (
+            <div key={i} className="matrix-rain" style={{
+              left: `${i * 5}%`,
+              animationDelay: `${Math.random() * 5}s`,
+              animationDuration: `${5 + Math.random() * 5}s`
+            }}>
+              {Array(30).fill(0).map(() => 
+                String.fromCharCode(0x30A0 + Math.random() * 96)
+              ).join('\n')}
+            </div>
+          ))}
+        </div>
+      );
+    }
+    
+    // Главное меню
+    function MainMenu({ onSelectSection, mousePosition }) {
+      const [hoveredId, setHoveredId] = useState(null);
+      
+      const sections = [
+        { id: 1, title: "Актуальность", icon: "🚀", gradient: "from-blue-500 to-cyan-500", desc: "Почему IT-сектор критичен" },
+        { id: 2, title: "Текущее состояние", icon: "📊", gradient: "from-green-500 to-emerald-500", desc: "Реальные метрики и SWOT" },
+        { id: 3, title: "Угрозы", icon: "🔒", gradient: "from-red-500 to-pink-500", desc: "Реальные кейсы взломов" },
+        { id: 4, title: "Стратегия", icon: "🎯", gradient: "from-purple-500 to-indigo-500", desc: "Цели и задачи до 2030" },
+        { id: 5, title: "Мероприятия", icon: "⚡", gradient: "from-orange-500 to-amber-500", desc: "Конкретные действия" },
+        { id: 6, title: "Результаты", icon: "📈", gradient: "from-teal-500 to-cyan-500", desc: "KPI и достижения" },
+        { id: 7, title: "Финансы", icon: "💎", gradient: "from-emerald-500 to-green-500", desc: "Бюджет и инвестиции" }
+      ];
+      
+      return (
+        <div style={{
+          minHeight: '100vh',
+          background: 'linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0a0e27 100%)',
+          position: 'relative',
+          overflow: 'hidden'
+        }}>
+          <MatrixRain />
+          
+          <div style={{
+            position: 'relative',
+            zIndex: 1,
+            padding: '60px 40px',
+            maxWidth: '1400px',
+            margin: '0 auto'
+          }}>
+            {/* Заголовок с персонажем */}
+            <div style={{
+              textAlign: 'center',
+              marginBottom: '40px',
+              animation: 'slideUp 0.8s ease-out'
+            }}>
+              <CodingCharacter mousePosition={mousePosition} />
+              
+              <h1 style={{
+                fontSize: '56px',
+                fontWeight: '900',
+                marginBottom: '16px',
+                marginTop: '20px'
+              }} className="gradient-text">
+                IT Security Strategy
+              </h1>
+              
+              <div style={{
+                fontSize: '24px',
+                color: '#94a3b8',
+                marginBottom: '12px',
+                fontWeight: '500'
+              }}>
+                Узбекистан 2030
+              </div>
+              
+              <div style={{
+                display: 'flex',
+                gap: '12px',
+                justifyContent: 'center',
+                flexWrap: 'wrap'
+              }}>
+                {['React', 'Node.js', 'Python', 'Docker', 'AWS'].map(tech => (
+                  <span key={tech} className="tag" style={{
+                    background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(37, 99, 235, 0.2) 100%)',
+                    border: '1px solid rgba(59, 130, 246, 0.3)',
+                    color: '#60a5fa'
+                  }}>
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+            
+            {/* Сетка разделов */}
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '24px',
+              animation: 'slideUp 1s ease-out'
+            }}>
+              {sections.map((section, index) => (
+                <div
+                  key={section.id}
+                  className="glass-card neon-border"
+                  style={{
+                    padding: '32px',
+                    cursor: 'pointer',
+                    animation: `slideUp ${0.5 + index * 0.1}s ease-out`,
+                    position: 'relative',
+                    overflow: 'hidden'
+                  }}
+                  onMouseEnter={() => setHoveredId(section.id)}
+                  onMouseLeave={() => setHoveredId(null)}
+                  onClick={() => onSelectSection(section.id)}
+                >
+                  {/* Светящийся эффект при наведении */}
+                  {hoveredId === section.id && (
+                    <div style={{
+                      position: 'absolute',
+                      top: '-50%',
+                      left: '-50%',
+                      width: '200%',
+                      height: '200%',
+                      background: `radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%)`,
+                      pointerEvents: 'none',
+                      animation: 'glow 2s ease-in-out infinite'
+                    }} />
+                  )}
+                  
+                  <div style={{
+                    fontSize: '64px',
+                    marginBottom: '20px',
+                    filter: hoveredId === section.id ? 'drop-shadow(0 0 20px rgba(59, 130, 246, 0.6))' : 'none',
+                    transition: 'all 0.3s ease',
+                    animation: hoveredId === section.id ? 'float 2s ease-in-out infinite' : 'none'
+                  }}>
+                    {section.icon}
+                  </div>
+                  
+                  <h3 style={{
+                    fontSize: '28px',
+                    fontWeight: '800',
+                    marginBottom: '12px',
+                    background: `linear-gradient(135deg, ${section.gradient.replace('from-', '#').replace(' to-', ', #')})`,
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text'
+                  }}>
+                    {section.title}
+                  </h3>
+                  
+                  <p style={{
+                    color: '#94a3b8',
+                    fontSize: '15px',
+                    lineHeight: '1.6',
+                    marginBottom: '16px'
+                  }}>
+                    {section.desc}
+                  </p>
+                  
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    color: '#60a5fa',
+                    fontSize: '14px',
+                    fontWeight: '600'
+                  }}>
+                    <span>Изучить</span>
+                    <span style={{
+                      transition: 'transform 0.3s ease',
+                      transform: hoveredId === section.id ? 'translateX(4px)' : 'translateX(0)'
+                    }}>→</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    // Страница "Актуальность"
+    function ActualityPage({ onBack }) {
+      return (
+        <div style={{
+          minHeight: '100vh',
+          background: 'linear-gradient(135deg, #0a0e27 0%, #1e1b4b 100%)',
+          padding: '40px',
+          position: 'relative',
+          overflow: 'hidden'
+        }}>
+          <MatrixRain />
+          
+          {/* Анимированный фон с кодом */}
+          <div style={{
+            position: 'absolute',
+            top: '10%',
+            right: '5%',
+            fontSize: '14px',
+            fontFamily: 'monospace',
+            color: 'rgba(59, 130, 246, 0.1)',
+            lineHeight: '1.8',
+            animation: 'float 4s ease-in-out infinite',
+            pointerEvents: 'none'
+          }}>
+            <pre>{`
+const uzbekistanIT = {
+  growth: "15-20% annually",
+  companies: 2000+,
+  developers: 50000+,
+  startups: ["Uzum", "Click", "Payme"]
+};
+            `}</pre>
+          </div>
+          
+          <div style={{ position: 'relative', zIndex: 1, maxWidth: '1400px', margin: '0 auto' }}>
+            <button
+              onClick={onBack}
+              className="glass-card"
+              style={{
+                padding: '12px 24px',
+                border: 'none',
+                color: 'white',
+                cursor: 'pointer',
+                fontSize: '16px',
+                marginBottom: '32px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
+              }}
+            >
+              ← Назад
+            </button>
+            
+            <div style={{ animation: 'slideIn 0.6s ease-out' }}>
+              <div style={{
+                fontSize: '56px',
+                marginBottom: '16px',
+                animation: 'float 3s ease-in-out infinite'
+              }}>🚀</div>
+              
+              <h1 style={{
+                fontSize: '48px',
+                fontWeight: '900',
+                marginBottom: '16px'
+              }} className="gradient-text">
+                Почему IT-сектор критичен для Узбекистана?
+              </h1>
+              
+              <p style={{
+                fontSize: '20px',
+                color: '#94a3b8',
+                marginBottom: '48px',
+                lineHeight: '1.6'
+              }}>
+                IT-индустрия Узбекистана растет на <span style={{ color: '#3b82f6', fontWeight: 'bold' }}>15-20% ежегодно</span>, 
+                превращаясь в ключевой драйвер экономики
+              </p>
+            </div>
+            
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '24px'
+            }}>
+              {[
+                {
+                  title: "Цифровая трансформация",
+                  icon: "🌐",
+                  desc: "Программа 'Цифровой Узбекистан-2030' трансформирует всю экономику",
+                  examples: [
+                    "My.Gov.uz - единый портал госуслуг",
+                    "E-imzo - электронная цифровая подпись",
+                    "ID.Gov.uz - цифровая идентификация"
+                  ],
+                  color: "#3b82f6"
+                },
+                {
+                  title: "Экспорт IT-услуг",
+                  icon: "💼",
+                  desc: "От аутсорсинга к созданию глобальных продуктов",
+                  examples: [
+                    "EPAM Uzbekistan - 500+ разработчиков",
+                    "Andersen - центр разработки в Ташкенте",
+                    "Uzum Tech - e-commerce платформа"
+                  ],
+                  color: "#10b981"
+                },
+                {
+                  title: "Создание рабочих мест",
+                  icon: "👥",
+                  desc: "1 IT-специалист = 4-5 рабочих мест в других отраслях",
+                  examples: [
+                    "TATU выпускает 7,000+ IT-специалистов/год",
+                    "IT Park - 500+ резидентов",
+                    "Najot Ta'lim - 10,000+ выпускников"
+                  ],
+                  color: "#8b5cf6"
+                },
+                {
+                  title: "Технологическая независимость",
+                  icon: "🛡️",
+                  desc: "Разработка собственных решений для критической инфраструктуры",
+                  examples: [
+                    "Click, Payme - национальные платежные системы",
+                    "Uzum - собственная e-commerce платформа",
+                    "MyTaxi - альтернатива иностранным сервисам"
+                  ],
+                  color: "#f59e0b"
+                }
+              ].map((item, index) => (
+                <div
+                  key={index}
+                  className="glass-card"
+                  style={{
+                    padding: '32px',
+                    animation: `slideUp ${0.6 + index * 0.15}s ease-out`,
+                    borderLeft: `4px solid ${item.color}`
+                  }}
+                >
+                  <div style={{
+                    fontSize: '48px',
+                    marginBottom: '16px',
+                    animation: 'float 3s ease-in-out infinite',
+                    animationDelay: `${index * 0.3}s`
+                  }}>
+                    {item.icon}
+                  </div>
+                  
+                  <h3 style={{
+                    fontSize: '24px',
+                    fontWeight: '700',
+                    marginBottom: '12px',
+                    color: item.color
+                  }}>
+                    {item.title}
+                  </h3>
+                  
+                  <p style={{
+                    color: '#94a3b8',
+                    marginBottom: '20px',
+                    lineHeight: '1.6'
+                  }}>
+                    {item.desc}
+                  </p>
+                  
+                  <div style={{
+                    background: 'rgba(0, 0, 0, 0.3)',
+                    borderRadius: '12px',
+                    padding: '16px'
+                  }}>
+                    <div style={{
+                      fontSize: '12px',
+                      color: '#60a5fa',
+                      fontWeight: '600',
+                      marginBottom: '12px',
+                      textTransform: 'uppercase',
+                      letterSpacing: '1px'
+                    }}>
+                      Реальные примеры:
+                    </div>
+                    {item.examples.map((example, i) => (
+                      <div key={i} style={{
+                        fontSize: '14px',
+                        color: '#cbd5e1',
+                        marginBottom: '8px',
+                        paddingLeft: '12px',
+                        borderLeft: `2px solid ${item.color}`,
+                        lineHeight: '1.5'
+                      }}>
+                        {example}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    // Страница "Угрозы" с реальными кейсами
+    function ThreatsPage({ onBack }) {
+      const [selectedCase, setSelectedCase] = useState(null);
+      
+      return (
+        <div style={{
+          minHeight: '100vh',
+          background: 'linear-gradient(135deg, #1e1b4b 0%, #7f1d1d 100%)',
+          padding: '40px',
+          position: 'relative',
+          overflow: 'hidden'
+        }}>
+          {/* Предупреждающий фон */}
+          <div style={{
+            position: 'absolute',
+            top: '20%',
+            left: '10%',
+            fontSize: '200px',
+            opacity: '0.03',
+            animation: 'pulse 3s ease-in-out infinite'
+          }}>⚠️</div>
+          
+          <div style={{ position: 'relative', zIndex: 1, maxWidth: '1400px', margin: '0 auto' }}>
+            <button
+              onClick={onBack}
+              className="glass-card"
+              style={{
+                padding: '12px 24px',
+                border: 'none',
+                color: 'white',
+                cursor: 'pointer',
+                fontSize: '16px',
+                marginBottom: '32px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
+              }}
+            >
+              ← Назад
+            </button>
+            
+            <div style={{ animation: 'slideIn 0.6s ease-out' }}>
+              <h1 style={{
+                fontSize: '48px',
+                fontWeight: '900',
+                marginBottom: '16px',
+                color: '#ef4444'
+              }}>
+                🔒 Киберугрозы: Реальные кейсы
+              </h1>
+              
+              <p style={{
+                fontSize: '18px',
+                color: '#94a3b8',
+                marginBottom: '32px'
+              }}>
+                Реальные инциденты информационной безопасности в Узбекистане
+              </p>
+            </div>
+            
+            {/* Реальные инциденты */}
+            <div style={{
+              display: 'grid',
+              gap: '20px',
+              marginBottom: '40px'
+            }}>
+              {[
+                {
+                  year: "2023",
+                  title: "Взлом базы данных банка через SQL Injection",
+                  type: "Data Breach",
+                  severity: "Critical",
+                  details: "Злоумышленники использовали уязвимость SQL injection в веб-приложении одного из банков Узбекистана",
+                  impact: "50,000+ записей клиентов",
+                  tech: "Уязвимость: Неэкранированные SQL-запросы",
+                  code: `// Уязвимый код:
+String query = "SELECT * FROM users WHERE username='" + username + "' AND password='" + password + "'";
+
+// Атака:
+username: admin' OR '1'='1
+// Результат: SELECT * FROM users WHERE username='admin' OR '1'='1' AND password=''`,
+                  solution: "Использование prepared statements и параметризованных запросов"
+                },
+                {
+                  year: "2024",
+                  title: "DDoS-атака на портал государственных услуг",
+                  type: "DDoS",
+                  severity: "High",
+                  details: "Распределенная атака отказа в обслуживании на My.Gov.uz",
+                  impact: "Портал недоступен 6 часов",
+                  tech: "Тип атаки: HTTP Flood (Layer 7)",
+                  code: `# Пример DDoS атаки (упрощенно):
+import requests
+from multiprocessing import Pool
+
+def attack(url):
+    while True:
+        requests.get(url)
+
+if __name__ == '__main__':
+    with Pool(1000) as p:
+        p.map(attack, ['https://target.uz'] * 1000)`,
+                  solution: "CDN (Cloudflare), Rate Limiting, WAF"
+                },
+                {
+                  year: "2023",
+                  title: "Утечка данных e-commerce платформы",
+                  type: "Data Leak",
+                  severity: "Critical",
+                  details: "Персональные данные пользователей оказались в открытом доступе из-за неправильной конфигурации S3",
+                  impact: "100,000+ пользователей",
+                  tech: "Причина: Публичный S3 bucket",
+                  code: `// Небезопасная конфигурация AWS S3:
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "PublicRead",
+    "Effect": "Allow",
+    "Principal": "*",  // ❌ ОПАСНО!
+    "Action": "s3:GetObject",
+    "Resource": "arn:aws:s3:::user-data/*"
+  }]
+}`,
+                  solution: "Приватные buckets, IAM policies, шифрование данных"
+                }
+              ].map((incident, index) => (
+                <div
+                  key={index}
+                  className="glass-card neon-border"
+                  style={{
+                    padding: '32px',
+                    animation: `slideUp ${0.6 + index * 0.2}s ease-out`,
+                    cursor: 'pointer',
+                    borderLeft: `4px solid ${incident.severity === 'Critical' ? '#ef4444' : '#f59e0b'}`
+                  }}
+                  onClick={() => setSelectedCase(selectedCase === index ? null : index)}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
+                    <div>
+                      <div style={{ display: 'flex', gap: '12px', marginBottom: '12px', alignItems: 'center' }}>
+                        <span className="tag" style={{
+                          background: incident.severity === 'Critical' ? '#7f1d1d' : '#78350f',
+                          color: incident.severity === 'Critical' ? '#fca5a5' : '#fbbf24'
+                        }}>
+                          {incident.severity}
+                        </span>
+                        <span className="tag" style={{
+                          background: 'rgba(59, 130, 246, 0.2)',
+                          color: '#60a5fa'
+                        }}>
+                          {incident.type}
+                        </span>
+                        <span className="tag" style={{
+                          background: 'rgba(255, 255, 255, 0.1)',
+                          color: '#cbd5e1'
+                        }}>
+                          {incident.year}
+                        </span>
+                      </div>
+                      <h3 style={{
+                        fontSize: '24px',
+                        fontWeight: '700',
+                        color: 'white',
+                        marginBottom: '12px'
+                      }}>
+                        {incident.title}
+                      </h3>
+                      <p style={{ color: '#94a3b8', fontSize: '15px', marginBottom: '12px' }}>
+                        {incident.details}
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                    gap: '12px',
+                    marginBottom: '16px'
+                  }}>
+                    <div style={{
+                      background: 'rgba(239, 68, 68, 0.1)',
+                      padding: '12px',
+                      borderRadius: '8px',
+                      borderLeft: '3px solid #ef4444'
+                    }}>
+                      <div style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '4px' }}>Воздействие</div>
+                      <div style={{ fontSize: '16px', fontWeight: '600', color: '#fca5a5' }}>{incident.impact}</div>
+                    </div>
+                    <div style={{
+                      background: 'rgba(59, 130, 246, 0.1)',
+                      padding: '12px',
+                      borderRadius: '8px',
+                      borderLeft: '3px solid #3b82f6'
+                    }}>
+                      <div style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '4px' }}>Технология</div>
+                      <div style={{ fontSize: '14px', fontWeight: '600', color: '#93c5fd' }}>{incident.tech}</div>
+                    </div>
+                  </div>
+                  
+                  {selectedCase === index && (
+                    <div style={{
+                      marginTop: '20px',
+                      animation: 'slideUp 0.4s ease-out'
+                    }}>
+                      <div style={{
+                        fontSize: '14px',
+                        fontWeight: '600',
+                        color: '#60a5fa',
+                        marginBottom: '12px',
+                        textTransform: 'uppercase',
+                        letterSpacing: '1px'
+                      }}>
+                        Технические детали:
+                      </div>
+                      
+                      <div className="code-block">
+                        <pre style={{ margin: 0, color: '#a5b4fc' }}>{incident.code}</pre>
+                      </div>
+                      
+                      <div style={{
+                        marginTop: '16px',
+                        padding: '16px',
+                        background: 'rgba(16, 185, 129, 0.1)',
+                        borderRadius: '8px',
+                        borderLeft: '3px solid #10b981'
+                      }}>
+                        <div style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '8px' }}>
+                          ✓ Решение:
+                        </div>
+                        <div style={{ fontSize: '15px', color: '#6ee7b7', fontWeight: '500' }}>
+                          {incident.solution}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  
+                  <div style={{
+                    marginTop: '16px',
+                    fontSize: '14px',
+                    color: '#60a5fa',
+                    fontWeight: '600',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px'
+                  }}>
+                    <span>{selectedCase === index ? 'Скрыть детали' : 'Показать код'}</span>
+                    <span style={{
+                      transform: selectedCase === index ? 'rotate(90deg)' : 'rotate(0deg)',
+                      transition: 'transform 0.3s ease'
+                    }}>→</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            {/* Типы угроз */}
+            <div style={{
+              background: 'rgba(0, 0, 0, 0.3)',
+              borderRadius: '16px',
+              padding: '32px',
+              animation: 'slideUp 1.2s ease-out'
+            }}>
+              <h3 style={{
+                fontSize: '28px',
+                fontWeight: '700',
+                marginBottom: '24px',
+                color: 'white'
+              }}>
+                Основные векторы атак в Узбекистане
+              </h3>
+              
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+                gap: '16px'
+              }}>
+                {[
+                  { type: "SQL Injection", percent: "35%", color: "#ef4444" },
+                  { type: "XSS", percent: "25%", color: "#f59e0b" },
+                  { type: "Phishing", percent: "20%", color: "#eab308" },
+                  { type: "DDoS", percent: "15%", color: "#3b82f6" },
+                  { type: "Другие", percent: "5%", color: "#8b5cf6" }
+                ].map((threat, i) => (
+                  <div key={i} style={{
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    padding: '20px',
+                    borderRadius: '12px',
+                    borderLeft: `4px solid ${threat.color}`
+                  }}>
+                    <div style={{ fontSize: '32px', fontWeight: '900', color: threat.color, marginBottom: '8px' }}>
+                      {threat.percent}
+                    </div>
+                    <div style={{ fontSize: '16px', color: '#cbd5e1', fontWeight: '600' }}>
+                      {threat.type}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    // Остальные страницы будут следовать похожему паттерну
+    // Для краткости, создам упрощенные версии
+    
+    function CurrentStatePage({ onBack }) {
+      return (
+        <div style={{
+          minHeight: '100vh',
+          background: 'linear-gradient(135deg, #064e3b 0%, #14532d 100%)',
+          padding: '40px'
+        }}>
+          <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
+            <button
+              onClick={onBack}
+              className="glass-card"
+              style={{
+                padding: '12px 24px',
+                border: 'none',
+                color: 'white',
+                cursor: 'pointer',
+                fontSize: '16px',
+                marginBottom: '32px'
+              }}
+            >
+              ← Назад
+            </button>
+            
+            <h1 style={{
+              fontSize: '48px',
+              fontWeight: '900',
+              marginBottom: '32px',
+              color: '#10b981'
+            }}>
+              📊 Текущее состояние IT-сектора
+            </h1>
+            
+            {/* Метрики с реальными данными */}
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+              gap: '20px',
+              marginBottom: '40px'
+            }}>
+              {[
+                { label: "Объем рынка", value: "500-600M$", growth: "+15-20%", icon: "💰" },
+                { label: "IT-компании", value: "2,000+", growth: "EPAM, Andersen, Exadel", icon: "🏢" },
+                { label: "Разработчики", value: "50,000+", growth: "+7K/год", icon: "👨‍💻" },
+                { label: "Средняя ЗП", value: "$800-2000", growth: "Full-stack dev", icon: "💵" }
+              ].map((metric, i) => (
+                <div key={i} className="glass-card" style={{
+                  padding: '24px',
+                  textAlign: 'center',
+                  animation: `slideUp ${0.6 + i * 0.1}s ease-out`
+                }}>
+                  <div style={{ fontSize: '48px', marginBottom: '12px' }}>{metric.icon}</div>
+                  <div style={{ fontSize: '36px', fontWeight: '900', color: '#10b981', marginBottom: '8px' }}>
+                    {metric.value}
+                  </div>
+                  <div style={{ fontSize: '14px', color: '#94a3b8', marginBottom: '4px' }}>
+                    {metric.label}
+                  </div>
+                  <div style={{ fontSize: '12px', color: '#6ee7b7', fontWeight: '600' }}>
+                    {metric.growth}
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            {/* Tech Stack популярный в Узбекистане */}
+            <div className="glass-card" style={{ padding: '32px', marginBottom: '40px' }}>
+              <h3 style={{ fontSize: '28px', fontWeight: '700', marginBottom: '24px', color: 'white' }}>
+                🛠️ Популярный Tech Stack в Узбекистане
+              </h3>
+              
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                gap: '20px'
+              }}>
+                {[
+                  { category: "Frontend", techs: ["React", "Vue.js", "Next.js", "TypeScript"], color: "#3b82f6" },
+                  { category: "Backend", techs: ["Node.js", "Python", "Java Spring", "Go"], color: "#10b981" },
+                  { category: "Mobile", techs: ["React Native", "Flutter", "Swift", "Kotlin"], color: "#8b5cf6" },
+                  { category: "DevOps", techs: ["Docker", "K8s", "AWS", "GitLab CI"], color: "#f59e0b" }
+                ].map((stack, i) => (
+                  <div key={i} style={{
+                    background: 'rgba(0, 0, 0, 0.3)',
+                    padding: '20px',
+                    borderRadius: '12px',
+                    borderTop: `4px solid ${stack.color}`
+                  }}>
+                    <div style={{
+                      fontSize: '16px',
+                      fontWeight: '700',
+                      color: stack.color,
+                      marginBottom: '16px',
+                      textTransform: 'uppercase',
+                      letterSpacing: '1px'
+                    }}>
+                      {stack.category}
+                    </div>
+                    {stack.techs.map((tech, j) => (
+                      <div key={j} style={{
+                        fontSize: '14px',
+                        color: '#cbd5e1',
+                        marginBottom: '8px',
+                        paddingLeft: '12px',
+                        borderLeft: `2px solid ${stack.color}`
+                      }}>
+                        {tech}
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            {/* Компании */}
+            <div className="glass-card" style={{ padding: '32px' }}>
+              <h3 style={{ fontSize: '28px', fontWeight: '700', marginBottom: '24px', color: 'white' }}>
+                🏆 Ведущие IT-компании Узбекистана
+              </h3>
+              
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
+                gap: '16px'
+              }}>
+                {["EPAM Uzbekistan", "Andersen", "Exadel", "Uzum Tech", "Click", "Payme", 
+                  "MyTaxi", "IT Park", "Workly", "Uzinfocom"].map((company, i) => (
+                  <div key={i} style={{
+                    background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%)',
+                    padding: '16px',
+                    borderRadius: '8px',
+                    textAlign: 'center',
+                    fontSize: '14px',
+                    fontWeight: '600',
+                    color: '#6ee7b7',
+                    border: '1px solid rgba(16, 185, 129, 0.2)'
+                  }}>
+                    {company}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    // Страница "Стратегия"
+    function StrategyPage({ onBack }) {
+      const [activeTimeline, setActiveTimeline] = useState(0);
+      
+      return (
+        <div style={{
+          minHeight: '100vh',
+          background: 'linear-gradient(135deg, #4c1d95 0%, #5b21b6 100%)',
+          padding: '40px',
+          position: 'relative',
+          overflow: 'hidden'
+        }}>
+          {/* Floating rocket */}
+          <div style={{
+            position: 'absolute',
+            top: '15%',
+            right: '10%',
+            fontSize: '120px',
+            animation: 'float 4s ease-in-out infinite',
+            opacity: '0.1'
+          }}>🚀</div>
+          
+          <div style={{ maxWidth: '1400px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+            <button
+              onClick={onBack}
+              className="glass-card"
+              style={{
+                padding: '12px 24px',
+                border: 'none',
+                color: 'white',
+                cursor: 'pointer',
+                fontSize: '16px',
+                marginBottom: '32px'
+              }}
+            >
+              ← Назад
+            </button>
+            
+            <div style={{ animation: 'slideIn 0.6s ease-out', marginBottom: '48px' }}>
+              <h1 style={{
+                fontSize: '48px',
+                fontWeight: '900',
+                marginBottom: '16px',
+                color: '#c084fc'
+              }}>
+                🎯 Roadmap: Узбекистан → IT Hub 2030
+              </h1>
+              
+              <p style={{
+                fontSize: '18px',
+                color: '#cbd5e1',
+                marginBottom: '24px'
+              }}>
+                Пошаговый план превращения Узбекистана в региональный технологический хаб
+              </p>
+            </div>
+            
+            {/* Timeline */}
+            <div style={{ position: 'relative', paddingLeft: '60px' }}>
+              {/* Vertical line */}
+              <div style={{
+                position: 'absolute',
+                left: '20px',
+                top: '0',
+                bottom: '0',
+                width: '4px',
+                background: 'linear-gradient(180deg, #8b5cf6 0%, #06b6d4 100%)',
+                borderRadius: '4px'
+              }} />
+              
+              {[
+                {
+                  year: "2025",
+                  title: "Foundation Phase",
+                  subtitle: "Закладываем фундамент",
+                  goals: [
+                    { text: "Запуск IT Park 2.0 в Самарканде и Бухаре", icon: "🏢" },
+                    { text: "Грантовая программа для стартапов: $10M", icon: "💰" },
+                    { text: "Cybersecurity Operations Center (SOC)", icon: "🛡️" },
+                    { text: "Партнерство с Google Developer Groups", icon: "🤝" }
+                  ],
+                  metrics: "100+ новых стартапов, 5K+ обученных специалистов",
+                  color: "#3b82f6"
+                },
+                {
+                  year: "2025-2027",
+                  title: "Growth Phase",
+                  subtitle: "Ускоренный рост",
+                  goals: [
+                    { text: "15,000 IT-специалистов/год (TATU, Inha, Westminster)", icon: "👨‍🎓" },
+                    { text: "Venture Fund $100M (50% гос., 50% частные)", icon: "📊" },
+                    { text: "Fiber Optic: 100 Мбит/с для 90% населения", icon: "🌐" },
+                    { text: "Tech Visa Program для иностранных специалистов", icon: "✈️" }
+                  ],
+                  metrics: "Экспорт IT-услуг $300M, 3,500+ IT-компаний",
+                  color: "#10b981"
+                },
+                {
+                  year: "2027-2030",
+                  title: "Leadership Phase",
+                  subtitle: "Региональное лидерство",
+                  goals: [
+                    { text: "IT в ВВП: 5-7% (сейчас 1.5%)", icon: "📈" },
+                    { text: "Экспорт IT-услуг: $1B+ annually", icon: "🌍" },
+                    { text: "3 unicorn companies (оценка >$1B)", icon: "🦄" },
+                    { text: "Ташкент = Top-3 IT Hub в Central Asia", icon: "🏆" }
+                  ],
+                  metrics: "150K IT-специалистов, 5,000+ компаний",
+                  color: "#8b5cf6"
+                }
+              ].map((phase, index) => (
+                <div
+                  key={index}
+                  style={{
+                    marginBottom: '48px',
+                    animation: `slideUp ${0.6 + index * 0.2}s ease-out`,
+                    cursor: 'pointer'
+                  }}
+                  onClick={() => setActiveTimeline(activeTimeline === index ? -1 : index)}
+                >
+                  {/* Timeline dot */}
+                  <div style={{
+                    position: 'absolute',
+                    left: '8px',
+                    width: '28px',
+                    height: '28px',
+                    borderRadius: '50%',
+                    background: phase.color,
+                    border: '4px solid rgba(255, 255, 255, 0.2)',
+                    boxShadow: `0 0 20px ${phase.color}`,
+                    animation: activeTimeline === index ? 'pulse 1.5s infinite' : 'none'
+                  }} />
+                  
+                  <div className="glass-card neon-border" style={{
+                    padding: '32px',
+                    borderLeft: `4px solid ${phase.color}`,
+                    background: activeTimeline === index 
+                      ? 'rgba(255, 255, 255, 0.1)' 
+                      : 'rgba(255, 255, 255, 0.05)'
+                  }}>
+                    <div style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '16px',
+                      marginBottom: '20px'
+                    }}>
+                      <span className="tag" style={{
+                        background: phase.color,
+                        color: 'white',
+                        fontSize: '16px',
+                        padding: '8px 20px'
+                      }}>
+                        {phase.year}
+                      </span>
+                      <div>
+                        <h3 style={{
+                          fontSize: '28px',
+                          fontWeight: '800',
+                          color: 'white',
+                          marginBottom: '4px'
+                        }}>
+                          {phase.title}
+                        </h3>
+                        <p style={{ fontSize: '14px', color: '#94a3b8' }}>
+                          {phase.subtitle}
+                        </p>
+                      </div>
+                    </div>
+                    
+                    <div style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                      gap: '16px',
+                      marginBottom: '20px'
+                    }}>
+                      {phase.goals.map((goal, i) => (
+                        <div key={i} style={{
+                          background: 'rgba(0, 0, 0, 0.3)',
+                          padding: '16px',
+                          borderRadius: '10px',
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          gap: '12px',
+                          border: `1px solid ${phase.color}33`
+                        }}>
+                          <div style={{ fontSize: '24px' }}>{goal.icon}</div>
+                          <div style={{
+                            fontSize: '14px',
+                            color: '#cbd5e1',
+                            lineHeight: '1.5',
+                            flex: 1
+                          }}>
+                            {goal.text}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    
+                    {activeTimeline === index && (
+                      <div style={{
+                        marginTop: '20px',
+                        padding: '20px',
+                        background: `linear-gradient(135deg, ${phase.color}22 0%, ${phase.color}11 100%)`,
+                        borderRadius: '12px',
+                        border: `1px solid ${phase.color}`,
+                        animation: 'slideUp 0.4s ease-out'
+                      }}>
+                        <div style={{
+                          fontSize: '12px',
+                          color: '#94a3b8',
+                          textTransform: 'uppercase',
+                          letterSpacing: '1px',
+                          marginBottom: '8px'
+                        }}>
+                          Целевые метрики:
+                        </div>
+                        <div style={{
+                          fontSize: '16px',
+                          fontWeight: '600',
+                          color: phase.color
+                        }}>
+                          {phase.metrics}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    // Страница "Мероприятия"
+    function MeasuresPage({ onBack }) {
+      const [expandedCard, setExpandedCard] = useState(null);
+      
+      return (
+        <div style={{
+          minHeight: '100vh',
+          background: 'linear-gradient(135deg, #0c4a6e 0%, #075985 100%)',
+          padding: '40px',
+          position: 'relative',
+          overflow: 'hidden'
+        }}>
+          {/* Floating icons */}
+          {['⚡', '🔧', '🎓', '🌍'].map((icon, i) => (
+            <div key={i} style={{
+              position: 'absolute',
+              fontSize: '80px',
+              opacity: '0.05',
+              top: `${20 + i * 20}%`,
+              right: `${10 + i * 15}%`,
+              animation: 'float 3s ease-in-out infinite',
+              animationDelay: `${i * 0.5}s`
+            }}>
+              {icon}
+            </div>
+          ))}
+          
+          <div style={{ maxWidth: '1400px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+            <button
+              onClick={onBack}
+              className="glass-card"
+              style={{
+                padding: '12px 24px',
+                border: 'none',
+                color: 'white',
+                cursor: 'pointer',
+                fontSize: '16px',
+                marginBottom: '32px'
+              }}
+            >
+              ← Назад
+            </button>
+            
+            <div style={{ animation: 'slideIn 0.6s ease-out', marginBottom: '48px' }}>
+              <h1 style={{
+                fontSize: '48px',
+                fontWeight: '900',
+                marginBottom: '16px',
+                color: '#38bdf8'
+              }}>
+                ⚡ Action Plan: Конкретные шаги
+              </h1>
+              
+              <p style={{
+                fontSize: '18px',
+                color: '#cbd5e1'
+              }}>
+                6 ключевых направлений развития IT-экосистемы Узбекистана
+              </p>
+            </div>
+            
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
+              gap: '24px'
+            }}>
+              {[
+                {
+                  title: "🏛️ Институциональные изменения",
+                  color: "#3b82f6",
+                  icon: "🏛️",
+                  measures: [
+                    {
+                      name: "IT Development Agency",
+                      desc: "Создание государственного агентства по модели Enterprise Singapore",
+                      example: "Одно окно для IT-компаний: регистрация за 1 день, налоговые льготы, экспортная поддержка"
+                    },
+                    {
+                      name: "Digital Transformation Council",
+                      desc: "Совет при премьер-министре с участием бизнеса",
+                      example: "Участники: CEO Uzum, Click, EPAM + министры + ректоры вузов"
+                    },
+                    {
+                      name: "IT Education Reform",
+                      desc: "Обновление программ TATU, Inha, Westminster",
+                      example: "Новые специализации: Cloud Engineering, DevOps, ML Engineering"
+                    }
+                  ]
+                },
+                {
+                  title: "💰 Инвестиционная политика",
+                  color: "#10b981",
+                  icon: "💰",
+                  measures: [
+                    {
+                      name: "Digital Infrastructure Fund",
+                      desc: "$500M за 5 лет на fiber optic, data centers, 5G",
+                      example: "Цель: 100 Мбит/с для 95% населения к 2027"
+                    },
+                    {
+                      name: "Uzbekistan Venture Fund",
+                      desc: "$100M венчурный фонд (модель Singapore SEEDS Capital)",
+                      example: "Софинансирование стартапов до Series A: $50K-$2M"
+                    },
+                    {
+                      name: "R&D Co-funding",
+                      desc: "Государство покрывает 50% расходов на R&D",
+                      example: "Uzum разрабатывает AI recommendation engine → грант $500K"
+                    }
+                  ]
+                },
+                {
+                  title: "👨‍🎓 Кадровое обеспечение",
+                  color: "#8b5cf6",
+                  icon: "👨‍🎓",
+                  measures: [
+                    {
+                      name: "IT for Everyone",
+                      desc: "Массовое бесплатное обучение базовым IT-навыкам",
+                      example: "Платформа на базе Coursera: 100K человек/год, фокус на Python, JS, Data Analysis"
+                    },
+                    {
+                      name: "Centers of Excellence",
+                      desc: "Специализированные центры по AI, Blockchain, Cybersecurity",
+                      example: "Партнерство с MIT, Stanford → обучение топ-50 студентов ежегодно"
+                    },
+                    {
+                      name: "Tech Talent Visa",
+                      desc: "Упрощенные визы для иностранных IT-специалистов",
+                      example: "Senior Developer из России/Украины → виза за 7 дней"
+                    }
+                  ]
+                },
+                {
+                  title: "🔬 Научно-технологическое развитие",
+                  color: "#f59e0b",
+                  icon: "🔬",
+                  measures: [
+                    {
+                      name: "National AI Lab",
+                      desc: "Исследовательская лаборатория по искусственному интеллекту",
+                      example: "Проекты: NLP для узбекского языка, Computer Vision для сельского хозяйства"
+                    },
+                    {
+                      name: "Import Substitution Program",
+                      desc: "Разработка отечественных аналогов критического ПО",
+                      example: "Своя OS для госсектора (на базе Linux), СУБД, антивирус"
+                    },
+                    {
+                      name: "Regulatory Sandbox",
+                      desc: "Тестирование инноваций без полного соблюдения регуляций",
+                      example: "Fintech стартапы тестируют новые продукты 6-12 месяцев"
+                    }
+                  ]
+                },
+                {
+                  title: "🌍 Международное сотрудничество",
+                  color: "#06b6d4",
+                  icon: "🌍",
+                  measures: [
+                    {
+                      name: "Qualification Recognition",
+                      desc: "Взаимное признание IT-сертификатов с ЕС, США, Южной Кореей",
+                      example: "AWS Certified Solutions Architect из UZ = признается в 50+ странах"
+                    },
+                    {
+                      name: "IT Park Partnerships",
+                      desc: "Совместные технопарки с зарубежными хабами",
+                      example: "Uzbekistan-Korea IT Park в Ташкенте, фокус на Samsung, LG"
+                    },
+                    {
+                      name: "Tech Diplomacy",
+                      desc: "Участие в WCIT, Mobile World Congress, Web Summit",
+                      example: "Национальный стенд Узбекистана на Web Summit Lisbon"
+                    }
+                  ]
+                },
+                {
+                  title: "🔒 Кибербезопасность",
+                  color: "#ef4444",
+                  icon: "🔒",
+                  measures: [
+                    {
+                      name: "National SOC",
+                      desc: "Security Operations Center для мониторинга угроз 24/7",
+                      example: "Реагирование на инциденты <1 часа, AI для threat detection"
+                    },
+                    {
+                      name: "ISO 27001 Compliance",
+                      desc: "Внедрение международных стандартов ИБ",
+                      example: "Обязательная сертификация для госсектора и банков к 2026"
+                    },
+                    {
+                      name: "Bug Bounty Program",
+                      desc: "Программа вознаграждений за найденные уязвимости",
+                      example: "Платформа HackerOne для My.Gov.uz, выплаты до $10K"
+                    }
+                  ]
+                }
+              ].map((category, index) => (
+                <div
+                  key={index}
+                  className="glass-card neon-border"
+                  style={{
+                    padding: '28px',
+                    animation: `slideUp ${0.6 + index * 0.1}s ease-out`,
+                    borderTop: `4px solid ${category.color}`,
+                    cursor: 'pointer'
+                  }}
+                  onClick={() => setExpandedCard(expandedCard === index ? null : index)}
+                >
+                  <h3 style={{
+                    fontSize: '22px',
+                    fontWeight: '800',
+                    marginBottom: '24px',
+                    color: category.color,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px'
+                  }}>
+                    {category.title}
+                  </h3>
+                  
+                  {category.measures.map((measure, i) => (
+                    <div key={i} style={{
+                      marginBottom: '20px',
+                      paddingBottom: '20px',
+                      borderBottom: i < category.measures.length - 1 ? '1px solid rgba(255,255,255,0.1)' : 'none'
+                    }}>
+                      <div style={{
+                        fontSize: '16px',
+                        fontWeight: '700',
+                        color: 'white',
+                        marginBottom: '8px'
+                      }}>
+                        {measure.name}
+                      </div>
+                      <div style={{
+                        fontSize: '14px',
+                        color: '#94a3b8',
+                        marginBottom: '12px',
+                        lineHeight: '1.5'
+                      }}>
+                        {measure.desc}
+                      </div>
+                      
+                      {(expandedCard === index || i === 0) && (
+                        <div style={{
+                          background: `${category.color}22`,
+                          border: `1px solid ${category.color}44`,
+                          borderRadius: '8px',
+                          padding: '12px',
+                          fontSize: '13px',
+                          color: '#cbd5e1',
+                          lineHeight: '1.5',
+                          animation: 'slideUp 0.3s ease-out'
+                        }}>
+                          <span style={{ color: category.color, fontWeight: '600' }}>Пример: </span>
+                          {measure.example}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                  
+                  <div style={{
+                    marginTop: '16px',
+                    fontSize: '13px',
+                    color: '#60a5fa',
+                    fontWeight: '600',
+                    textAlign: 'center'
+                  }}>
+                    {expandedCard === index ? '↑ Свернуть' : '↓ Показать все примеры'}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    // Страница "Результаты"
+    function ResultsPage({ onBack }) {
+      return (
+        <div style={{
+          minHeight: '100vh',
+          background: 'linear-gradient(135deg, #065f46 0%, #047857 100%)',
+          padding: '40px',
+          position: 'relative',
+          overflow: 'hidden'
+        }}>
+          {/* Animated charts background */}
+          <div style={{
+            position: 'absolute',
+            top: '10%',
+            right: '5%',
+            fontSize: '150px',
+            opacity: '0.05',
+            animation: 'float 5s ease-in-out infinite'
+          }}>📈</div>
+          
+          <div style={{ maxWidth: '1400px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+            <button
+              onClick={onBack}
+              className="glass-card"
+              style={{
+                padding: '12px 24px',
+                border: 'none',
+                color: 'white',
+                cursor: 'pointer',
+                fontSize: '16px',
+                marginBottom: '32px'
+              }}
+            >
+              ← Назад
+            </button>
+            
+            <div style={{ animation: 'slideIn 0.6s ease-out', marginBottom: '48px' }}>
+              <h1 style={{
+                fontSize: '48px',
+                fontWeight: '900',
+                marginBottom: '16px',
+                color: '#34d399'
+              }}>
+                📈 KPI & Impact: Измеримые результаты
+              </h1>
+              
+              <p style={{
+                fontSize: '18px',
+                color: '#cbd5e1'
+              }}>
+                Конкретные метрики успеха к 2030 году
+              </p>
+            </div>
+            
+            {/* Ключевые метрики с прогрессом */}
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gap: '24px',
+              marginBottom: '48px'
+            }}>
+              {[
+                {
+                  metric: "Доля IT в ВВП",
+                  current: "1.5%",
+                  target: "5-7%",
+                  progress: 22,
+                  growth: "+350%",
+                  icon: "💹",
+                  color: "#10b981"
+                },
+                {
+                  metric: "Экспорт IT-услуг",
+                  current: "$100M",
+                  target: "$1B",
+                  progress: 10,
+                  growth: "×10",
+                  icon: "🌍",
+                  color: "#3b82f6"
+                },
+                {
+                  metric: "IT-специалисты",
+                  current: "50K",
+                  target: "150K",
+                  progress: 33,
+                  growth: "×3",
+                  icon: "👨‍💻",
+                  color: "#8b5cf6"
+                },
+                {
+                  metric: "IT-компании",
+                  current: "2,000",
+                  target: "5,000",
+                  progress: 40,
+                  growth: "+150%",
+                  icon: "🏢",
+                  color: "#f59e0b"
+                },
+                {
+                  metric: "Стартапы",
+                  current: "~100",
+                  target: "1,000",
+                  progress: 10,
+                  growth: "×10",
+                  icon: "🚀",
+                  color: "#06b6d4"
+                },
+                {
+                  metric: "Единороги",
+                  current: "0",
+                  target: "2-3",
+                  progress: 0,
+                  growth: "NEW",
+                  icon: "🦄",
+                  color: "#ec4899"
+                }
+              ].map((kpi, index) => (
+                <div
+                  key={index}
+                  className="glass-card"
+                  style={{
+                    padding: '28px',
+                    animation: `slideUp ${0.6 + index * 0.1}s ease-out`,
+                    position: 'relative',
+                    overflow: 'hidden'
+                  }}
+                >
+                  <div style={{ fontSize: '48px', marginBottom: '16px' }}>{kpi.icon}</div>
+                  
+                  <div style={{
+                    fontSize: '14px',
+                    color: '#94a3b8',
+                    marginBottom: '12px',
+                    fontWeight: '600'
+                  }}>
+                    {kpi.metric}
+                  </div>
+                  
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '12px',
+                    marginBottom: '16px'
+                  }}>
+                    <span style={{ fontSize: '20px', color: '#64748b' }}>{kpi.current}</span>
+                    <span style={{ fontSize: '24px', color: kpi.color }}>→</span>
+                    <span style={{ fontSize: '32px', fontWeight: '900', color: kpi.color }}>
+                      {kpi.target}
+                    </span>
+                  </div>
+                  
+                  {/* Progress bar */}
+                  <div style={{
+                    width: '100%',
+                    height: '8px',
+                    background: 'rgba(255, 255, 255, 0.1)',
+                    borderRadius: '4px',
+                    overflow: 'hidden',
+                    marginBottom: '12px'
+                  }}>
+                    <div style={{
+                      width: `${kpi.progress}%`,
+                      height: '100%',
+                      background: kpi.color,
+                      borderRadius: '4px',
+                      transition: 'width 1s ease-out',
+                      animation: 'glow 2s ease-in-out infinite'
+                    }} />
+                  </div>
+                  
+                  <div className="tag" style={{
+                    background: kpi.color,
+                    color: 'white'
+                  }}>
+                    {kpi.growth}
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            {/* Качественные показатели */}
+            <div className="glass-card" style={{
+              padding: '40px',
+              marginBottom: '40px',
+              animation: 'slideUp 1s ease-out'
+            }}>
+              <h3 style={{
+                fontSize: '32px',
+                fontWeight: '800',
+                marginBottom: '32px',
+                color: 'white'
+              }}>
+                🎯 Качественные достижения
+              </h3>
+              
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                gap: '24px'
+              }}>
+                {[
+                  {
+                    title: "Технологический суверенитет",
+                    achievement: "70% отечественного ПО в госсистемах",
+                    details: "Собственные решения для E-gov, налоговой, банковской систем",
+                    icon: "🛡️",
+                    color: "#3b82f6"
+                  },
+                  {
+                    title: "Кибербезопасность мирового класса",
+                    achievement: "ISO 27001, NIST Compliance",
+                    details: "Снижение успешных кибератак на 80%, SOC работает 24/7",
+                    icon: "🔒",
+                    color: "#ef4444"
+                  },
+                  {
+                    title: "Международное признание",
+                    achievement: "Топ-50 в Global E-Government Index",
+                    details: "Ташкент = признанный IT-хаб Центральной Азии",
+                    icon: "🏆",
+                    color: "#f59e0b"
+                  },
+                  {
+                    title: "Цифровое общество",
+                    achievement: "70% населения цифровая грамотность",
+                    details: "90% госуслуг доступны онлайн, 80% удовлетворенность",
+                    icon: "👥",
+                    color: "#10b981"
+                  }
+                ].map((item, i) => (
+                  <div key={i} style={{
+                    background: 'rgba(0, 0, 0, 0.3)',
+                    padding: '24px',
+                    borderRadius: '12px',
+                    borderLeft: `4px solid ${item.color}`
+                  }}>
+                    <div style={{ fontSize: '48px', marginBottom: '16px' }}>{item.icon}</div>
+                    <h4 style={{
+                      fontSize: '18px',
+                      fontWeight: '700',
+                      color: item.color,
+                      marginBottom: '12px'
+                    }}>
+                      {item.title}
+                    </h4>
+                    <div style={{
+                      fontSize: '16px',
+                      fontWeight: '600',
+                      color: 'white',
+                      marginBottom: '12px'
+                    }}>
+                      {item.achievement}
+                    </div>
+                    <div style={{
+                      fontSize: '14px',
+                      color: '#94a3b8',
+                      lineHeight: '1.6'
+                    }}>
+                      {item.details}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            {/* Success Stories - примеры компаний */}
+            <div className="glass-card" style={{ padding: '40px', animation: 'slideUp 1.2s ease-out' }}>
+              <h3 style={{
+                fontSize: '32px',
+                fontWeight: '800',
+                marginBottom: '32px',
+                color: 'white'
+              }}>
+                🦄 Success Stories: От стартапа до единорога
+              </h3>
+              
+              <div style={{
+                display: 'grid',
+                gap: '24px'
+              }}>
+                {[
+                  {
+                    company: "Uzum (гипотетический сценарий)",
+                    journey: "2022: Запуск → 2025: Series B $50M → 2028: Unicorn $1.2B",
+                    story: "E-commerce платформа, начавшая с 10 человек команды. К 2030 - крупнейший онлайн маркетплейс Центральной Азии с AI-рекомендациями и собственной логистической сетью.",
+                    metrics: "50M+ пользователей, $500M+ GMV",
+                    color: "#8b5cf6"
+                  },
+                  {
+                    company: "UzTech AI (будущий лидер)",
+                    journey: "2024: Seed $2M → 2027: Series A $15M → 2030: IPO на NASDAQ",
+                    story: "Стартап, создавший NLP модель для узбекского языка. Продукт используется в образовании, customer service, контент-модерации по всей Центральной Азии.",
+                    metrics: "100+ корпоративных клиентов, 5M+ API calls/day",
+                    color: "#10b981"
+                  }
+                ].map((story, i) => (
+                  <div key={i} style={{
+                    background: `linear-gradient(135deg, ${story.color}22 0%, ${story.color}11 100%)`,
+                    padding: '28px',
+                    borderRadius: '16px',
+                    border: `2px solid ${story.color}44`
+                  }}>
+                    <h4 style={{
+                      fontSize: '24px',
+                      fontWeight: '800',
+                      color: story.color,
+                      marginBottom: '12px'
+                    }}>
+                      {story.company}
+                    </h4>
+                    <div style={{
+                      fontSize: '14px',
+                      color: '#60a5fa',
+                      fontWeight: '600',
+                      marginBottom: '16px',
+                      fontFamily: 'monospace'
+                    }}>
+                      {story.journey}
+                    </div>
+                    <p style={{
+                      fontSize: '15px',
+                      color: '#cbd5e1',
+                      lineHeight: '1.7',
+                      marginBottom: '16px'
+                    }}>
+                      {story.story}
+                    </p>
+                    <div className="tag" style={{
+                      background: story.color,
+                      color: 'white'
+                    }}>
+                      {story.metrics}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    // Страница "Финансирование"
+    function FundingPage({ onBack }) {
+      return (
+        <div style={{
+          minHeight: '100vh',
+          background: 'linear-gradient(135deg, #115e59 0%, #0f766e 100%)',
+          padding: '40px',
+          position: 'relative',
+          overflow: 'hidden'
+        }}>
+          <div style={{ maxWidth: '1400px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+            <button
+              onClick={onBack}
+              className="glass-card"
+              style={{
+                padding: '12px 24px',
+                border: 'none',
+                color: 'white',
+                cursor: 'pointer',
+                fontSize: '16px',
+                marginBottom: '32px'
+              }}
+            >
+              ← Назад
+            </button>
+            
+            <div style={{ animation: 'slideIn 0.6s ease-out', marginBottom: '48px' }}>
+              <h1 style={{
+                fontSize: '48px',
+                fontWeight: '900',
+                marginBottom: '16px',
+                color: '#5eead4'
+              }}>
+                💎 Бюджет $2.5B: Как распределим инвестиции
+              </h1>
+              
+              <p style={{
+                fontSize: '18px',
+                color: '#cbd5e1'
+              }}>
+                Общий объем инвестиций 2025-2030: ~$500M ежегодно
+              </p>
+            </div>
+            
+            {/* Источники финансирования */}
+            <div style={{
+              display: 'grid',
+              gap: '20px',
+              marginBottom: '48px'
+            }}>
+              {[
+                {
+                  source: "Государственный бюджет",
+                  percent: 40,
+                  amount: "$200M/год",
+                  details: "Цифровая инфраструктура, образование, венчурные фонды",
+                  breakdown: [
+                    "Fiber optic и 5G: $80M",
+                    "IT Park и инфраструктура: $50M",
+                    "Образование и переподготовка: $40M",
+                    "Venture Fund (гос. часть): $30M"
+                  ],
+                  color: "#14b8a6"
+                },
+                {
+                  source: "Частные инвестиции",
+                  percent: 35,
+                  amount: "$175M/год",
+                  details: "Венчурный капитал, корпоративные инвестиции, R&D",
+                  breakdown: [
+                    "Venture Capital в стартапы: $70M",
+                    "Корпоративные R&D (EPAM, Uzum): $60M",
+                    "Частные IT Parks: $45M"
+                  ],
+                  color: "#0d9488"
+                },
+                {
+                  source: "Иностранные инвестиции",
+                  percent: 20,
+                  amount: "$100M/год",
+                  details: "ПИИ, международные венчурные фонды, FDI",
+                  breakdown: [
+                    "FDI от EPAM, Andersen, Google: $50M",
+                    "International VC funds: $30M",
+                    "Joint ventures: $20M"
+                  ],
+                  color: "#0f766e"
+                },
+                {
+                  source: "Международные институты",
+                  percent: 5,
+                  amount: "$25M/год",
+                  details: "Всемирный банк, ADB, EBRD",
+                  breakdown: [
+                    "World Bank Digital Economy: $12M",
+                    "ADB Tech for Development: $8M",
+                    "EBRD Innovation grants: $5M"
+                  ],
+                  color: "#115e59"
+                }
+              ].map((fund, index) => (
+                <div
+                  key={index}
+                  className="glass-card neon-border"
+                  style={{
+                    padding: '32px',
+                    animation: `slideUp ${0.6 + index * 0.15}s ease-out`,
+                    display: 'flex',
+                    gap: '32px',
+                    alignItems: 'flex-start'
+                  }}
+                >
+                  {/* Circular progress */}
+                  <div style={{
+                    minWidth: '140px',
+                    height: '140px',
+                    borderRadius: '50%',
+                    background: `conic-gradient(${fund.color} 0% ${fund.percent}%, rgba(255,255,255,0.1) ${fund.percent}% 100%)`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    position: 'relative'
+                  }}>
+                    <div style={{
+                      width: '100px',
+                      height: '100px',
+                      borderRadius: '50%',
+                      background: '#0a0e27',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center'
+                    }}>
+                      <div style={{
+                        fontSize: '32px',
+                        fontWeight: '900',
+                        color: fund.color
+                      }}>
+                        {fund.percent}%
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div style={{ flex: 1 }}>
+                    <h3 style={{
+                      fontSize: '24px',
+                      fontWeight: '800',
+                      color: 'white',
+                      marginBottom: '12px'
+                    }}>
+                      {fund.source}
+                    </h3>
+                    
+                    <div style={{
+                      fontSize: '28px',
+                      fontWeight: '900',
+                      color: fund.color,
+                      marginBottom: '12px'
+                    }}>
+                      {fund.amount}
+                    </div>
+                    
+                    <p style={{
+                      fontSize: '15px',
+                      color: '#94a3b8',
+                      marginBottom: '20px',
+                      lineHeight: '1.6'
+                    }}>
+                      {fund.details}
+                    </p>
+                    
+                    <div style={{
+                      background: 'rgba(0, 0, 0, 0.3)',
+                      borderRadius: '12px',
+                      padding: '16px'
+                    }}>
+                      <div style={{
+                        fontSize: '12px',
+                        color: '#5eead4',
+                        fontWeight: '600',
+                        marginBottom: '12px',
+                        textTransform: 'uppercase',
+                        letterSpacing: '1px'
+                      }}>
+                        Распределение:
+                      </div>
+                      {fund.breakdown.map((item, i) => (
+                        <div key={i} style={{
+                          fontSize: '14px',
+                          color: '#cbd5e1',
+                          marginBottom: '8px',
+                          paddingLeft: '12px',
+                          borderLeft: `2px solid ${fund.color}`,
+                          lineHeight: '1.5'
+                        }}>
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            {/* Этапы реализации */}
+            <div className="glass-card" style={{
+              padding: '40px',
+              animation: 'slideUp 1.2s ease-out'
+            }}>
+              <h3 style={{
+                fontSize: '32px',
+                fontWeight: '800',
+                marginBottom: '32px',
+                color: 'white'
+              }}>
+                🗓️ Этапы реализации
+              </h3>
+              
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                gap: '24px'
+              }}>
+                {[
+                  {
+                    phase: "2025",
+                    title: "Preparation",
+                    tasks: "Создание институтов, разработка законов, привлечение первых инвестиций",
+                    budget: "$400M",
+                    color: "#14b8a6"
+                  },
+                  {
+                    phase: "2025-2027",
+                    title: "Launch",
+                    tasks: "Запуск IT Parks, образовательных программ, венчурного фонда",
+                    budget: "$1.0B",
+                    color: "#0d9488"
+                  },
+                  {
+                    phase: "2027-2029",
+                    title: "Scale",
+                    tasks: "Масштабирование успешных программ, экспортная экспансия",
+                    budget: "$800M",
+                    color: "#0f766e"
+                  },
+                  {
+                    phase: "2029-2030",
+                    title: "Consolidate",
+                    tasks: "Закрепление позиций IT-хаба, оценка результатов, планирование 2030+",
+                    budget: "$300M",
+                    color: "#115e59"
+                  }
+                ].map((stage, i) => (
+                  <div key={i} style={{
+                    background: `linear-gradient(135deg, ${stage.color}33 0%, ${stage.color}22 100%)`,
+                    padding: '28px',
+                    borderRadius: '16px',
+                    border: `2px solid ${stage.color}`
+                  }}>
+                    <div className="tag" style={{
+                      background: stage.color,
+                      color: 'white',
+                      fontSize: '14px',
+                      marginBottom: '16px'
+                    }}>
+                      {stage.phase}
+                    </div>
+                    
+                    <h4 style={{
+                      fontSize: '24px',
+                      fontWeight: '800',
+                      color: 'white',
+                      marginBottom: '12px'
+                    }}>
+                      {stage.title}
+                    </h4>
+                    
+                    <p style={{
+                      fontSize: '14px',
+                      color: '#cbd5e1',
+                      marginBottom: '16px',
+                      lineHeight: '1.6'
+                    }}>
+                      {stage.tasks}
+                    </p>
+                    
+                    <div style={{
+                      fontSize: '28px',
+                      fontWeight: '900',
+                      color: stage.color
+                    }}>
+                      {stage.budget}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    // Главный компонент
+    function App() {
+      const [currentPage, setCurrentPage] = useState('menu');
+      const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+      
+      useEffect(() => {
+        const handleMouseMove = (e) => {
+          setMousePosition({ x: e.clientX, y: e.clientY });
+        };
+        
+        window.addEventListener('mousemove', handleMouseMove);
+        return () => window.removeEventListener('mousemove', handleMouseMove);
+      }, []);
+      
+      const renderPage = () => {
+        switch(currentPage) {
+          case 'menu':
+            return <MainMenu onSelectSection={setCurrentPage} mousePosition={mousePosition} />;
+          case 1:
+            return <ActualityPage onBack={() => setCurrentPage('menu')} />;
+          case 2:
+            return <CurrentStatePage onBack={() => setCurrentPage('menu')} />;
+          case 3:
+            return <ThreatsPage onBack={() => setCurrentPage('menu')} />;
+          case 4:
+            return <StrategyPage onBack={() => setCurrentPage('menu')} />;
+          case 5:
+            return <MeasuresPage onBack={() => setCurrentPage('menu')} />;
+          case 6:
+            return <ResultsPage onBack={() => setCurrentPage('menu')} />;
+          case 7:
+            return <FundingPage onBack={() => setCurrentPage('menu')} />;
+          default:
+            return <MainMenu onSelectSection={setCurrentPage} mousePosition={mousePosition} />;
+        }
+      };
+      
+      return <div>{renderPage()}</div>;
+    }
+    
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>
